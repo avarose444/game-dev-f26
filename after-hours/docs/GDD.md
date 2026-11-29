@@ -1,13 +1,36 @@
 # After Hours — Game Design Document
 
-**Version:** v0.2, November 19, 2026. Revised after the G1 Braintrust feedback (see Section 17). The Initial (G1) version is in this repository's history at commit `e29b221`.
+**Version:** **Update (G2/G3), November 28, 2026**, build `cc39a40`, config `v0.3-nov28`. G1 version: commit `e29b221`. v0.2 (Nov 19) and v0.3 (Nov 22) are described below.
 **Owner:** Ava Ferrentino, Design Lead role, Creative Director approval retained
 **Gate Approver:** Instructor
-**Status:** Nothing below is implemented or verified yet. Labels used throughout:
+**Status:** v0.3 is **built and playable** in a browser (`after_hours/`, run instructions in `after-hours/README.md`). Sections 6–8 describe v0.2 where Section 6A doesn't override them. Labels:
 
 - **[DECISION]**: chosen by me as Creative Director / Executive Producer.
 - **[RECOMMENDATION]**: proposed by a production agent and not yet accepted.
 - **[OPEN]**: an unresolved question, with the date I plan to decide it.
+
+## Changes since G1 (dated)
+
+| Date | What changed | Why (evidence) | Decided by |
+|---|---|---|---|
+| Nov 19 | **v0.2:** the night gets an objective (find Rook), events E1–E5, four endings, and memory **facts** that change thresholds, events and endings | G1 Braintrust: no goal; unclear what memory changes (Section 17) | Me [DECISION] |
+| Nov 19 | The score is a stolen corp data chip | Fits the setting; keeps dialogue away from drugs | Me [DECISION] |
+| Nov 22 | **Experiment 1** passes every cut criterion (latency, leaks, fact agreement, cost); no scope cut | `docs/experiments/EXPERIMENT_1.md` runs 1–2 | Me (cut checkpoint: go) |
+| Nov 22 | **v0.3:** wants and deals, gambles and betrayals, deduction among three hideouts, Sallow's hunt (Section 6A) | My own full play-through: trust-grinding felt like a vending machine, clues were handed over, nothing pushed back | Me [DECISION] |
+| Nov 22 | Browser UI (neon-deco hotel look), procedural sound, Rook's phone | Readability for a fair playtest (GDF G2: "enough readability and feedback") | Me [DECISION]; built by the implementer |
+| Nov 23 | **Feature freeze** until the G2/G3 review | Two redesigns in a week; the playtest needs a stable build | Me [DECISION] |
+| Nov 26 | Truth **Variant B** (Rook in cold storage) for the second playtest night | Avoid spoiling the two-mode comparison | Built; holder swap from the bible not done (Mystery Bible 8a), [OPEN] my approval |
+| Nov 26 | **External playtest** (2 players × 2 nights) | `docs/PLAYTEST_LOG.md` | — |
+
+**What the prototype confirmed:**
+- Players can start and finish a night without help (2/2), and they called it fun.
+- The agent loop is reliable and cheap: p95 under 2.7 s, about $0.024 per session, 0 unapproved reveals or promises shown across 60 adversarial turns.
+- The validator is needed: the model attempted 1–2 violations per run.
+
+**What it changed or left open:**
+- **The deduction is too easy.** 4/4 nights found Rook, which breaks the Section 11 goal that choices matter. Herrings need their own evidence.
+- **Progression is unclear** (2/2 players).
+- **Characters "didn't feel real" and the night "lacked emotion"**, in a mode I didn't record. This goes to the heart of Pillar 1. Production priorities (Project Plan, scope lock) are reordered around these findings. The **hypothesis is not yet tested**, because the A13 questions weren't asked (Playtest Log).
 
 ---
 
@@ -157,6 +180,8 @@ Authored events fire at a specific location and hour, sometimes depending on a c
 
 ## 13. Scope
 
+**Scope lock for production (Nov 28):** see the Project Plan, "Scope lock for production." It supersedes the list below.
+
 **Included at G2/G3:** Sections 6–10: the mystery, three clues, events E1–E5, the five memory facts, four endings, both modes.
 
 **Excluded:** open world, more districts, driving, combat systems (E2 is a choice, not a fight mechanic), economy, more than one night, saves (except the endings gallery), voice, 3D, multiplayer, **player-made or uploaded characters** (see Section 17).
@@ -191,13 +216,13 @@ We expect an **NPC agent that remembers specific things the player said or did, 
 
 | # | Question | Decide by |
 |---|---|---|
-| 1 | Engine and UI stack | Nov 20 |
-| 2 | Model (planned: Claude Haiku 5.5) | Nov 20 |
-| 3 | Can the agent detect lies and promises from free text reliably enough (≥ 85% agreement with my labels)? | Experiment 1, Nov 21 |
-| 4 | Asset source and licenses | Nov 22 |
+| 1 | ~~Engine and UI stack~~ **[DECISION, Nov 22]:** Python stdlib server plus a single HTML page (no engine), local only | Decided |
+| 2 | ~~Model~~ **[DECISION, Nov 22]:** Gemini 3.5 Flash-Lite on Vertex AI (course credits) | Decided |
+| 3 | ~~Can the agent detect lies and promises from free text (≥ 85%)?~~ **Yes: 90% in all three runs**, and about 1 in 10 lies is missed | Answered Nov 22 / 26 |
+| 4 | ~~Asset source and licenses~~ No assets: all visuals are CSS/SVG and all sound is Web Audio; fonts are from Google Fonts (OFL) | Decided Nov 22 |
 | 5 | ~~Is the score a data chip or something darker?~~ **[DECISION, Nov 19]: a stolen corp data chip.** It fits the setting and keeps NPC dialogue away from drug deals, which keeps the safety filter simpler. | Decided |
-| 6 | Clue thresholds and balance | Nov 25–27 |
-| 7 | Playing the same mystery twice (once per mode) spoils it. Use two variants of the truth? | Before the first external playtest |
+| 6 | Clue thresholds and balance: **the playtest says the deduction is too easy (4/4 found Rook)** | Alpha, Dec 2 |
+| 7 | ~~Use two variants of the truth?~~ **Yes, Variant B built Nov 26** | Decided |
 
 ## 17. Braintrust feedback (G1) and what changed
 

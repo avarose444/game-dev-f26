@@ -1,3 +1,29 @@
+# After Hours — Ava Ferrentino (COMS E6998, Fall 2026)
+
+A one-night noir mystery: find your missing friend Rook before dawn, with three residents who remember what you say and do. Play instructions: [after-hours/README.md](after-hours/README.md).
+
+## G2 Prototype + G3 Production: where everything is
+
+| Item | Where |
+|---|---|
+| **First playable** | `after_hours/` (run: `uv run python -m after_hours.server --mode agent --provider vertex`, or no flags for the scripted baseline) |
+| **Update GDD** (with "Changes since G1") | [after-hours/docs/GDD.md](after-hours/docs/GDD.md) |
+| **Update Configuration Document** (with "Changes since G1") | [after-hours/docs/CONFIGURATION.md](after-hours/docs/CONFIGURATION.md) |
+| NPC agent manifest | [agent-config.json](agent-config.json) (`config_version: v0.3-nov28`) |
+| **Coverage map** | [agent-team/coverage-map.md](agent-team/coverage-map.md) |
+| **Starter agents (tailored)** | [.claude/agents/after-hours-implementer.md](.claude/agents/after-hours-implementer.md) (Tech Lead), [.claude/agents/after-hours-reviewer.md](.claude/agents/after-hours-reviewer.md) (QA) |
+| **Handoff** (implementer → reviewer, with my decision) | [agent-team/handoffs/2026-11-28-variant-b-implementer-to-reviewer.md](agent-team/handoffs/2026-11-28-variant-b-implementer-to-reviewer.md) |
+| **Initial Playtest Log** | [after-hours/docs/PLAYTEST_LOG.md](after-hours/docs/PLAYTEST_LOG.md) |
+| **Live evaluation** (trials, outcomes, cost, failures) | [after-hours/docs/experiments/EXPERIMENT_1.md](after-hours/docs/experiments/EXPERIMENT_1.md); cases in `after_hours/evals/cases.json`; traces in `reports/` |
+| **Deterministic tests + CI** | `tests/` (98 tests); [.github/workflows/setup-check.yml](.github/workflows/setup-check.yml) runs them on every push and PR (Python 3.11, 3.12) |
+| **Scope-lock plan (Final), fallbacks, PPP, Risk Register** | [after-hours/docs/PROJECT_PLAN.md](after-hours/docs/PROJECT_PLAN.md) ("Scope lock for production", "Risk Register"); the tracker copy is linked in my CourseWorks post |
+| Mystery Bible (truths A and B) | [after-hours/docs/MYSTERY_BIBLE.md](after-hours/docs/MYSTERY_BIBLE.md) |
+| G1 pitch | [after-hours/pitch/](after-hours/pitch/) and commit `e29b221` |
+
+The rest of this README is the course starter's documentation.
+
+---
+
 # AI in Practice: Game Design and Development
 
 Student starter for COMS E6998 section 014, Fall 2026, a graduate-level course

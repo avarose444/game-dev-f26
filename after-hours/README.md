@@ -2,12 +2,13 @@
 
 Ava Ferrentino's final project. A one-night noir mystery in a neon city district: find your missing friend Rook before dawn, with help from three residents who remember what you say and do.
 
-**Current version:** v0.2 (November 19, 2026), revised after G1 Braintrust feedback. The G1 pitch documents are at commit `e29b221`.
+**Current version:** v0.3 build `cc39a40`, config `v0.3-nov28` (G2/G3 Update, November 28, 2026). The G1 pitch documents are at commit `e29b221`. The full G2/G3 index is in the [root README](../README.md).
 
 - [GDD](docs/GDD.md), including the feedback log (Section 17)
-- [Configuration Document](docs/CONFIGURATION.md), with planned agent role coverage
-- [NPC agent manifest](agent-config.json)
-- [Project Plan](docs/PROJECT_PLAN.md), with gate dates, tasks through G2/G3 and the Risk Profile
+- [Configuration Document](docs/CONFIGURATION.md)
+- [NPC agent manifest](../agent-config.json)
+- [Playtest Log](docs/PLAYTEST_LOG.md)
+- [Project Plan](docs/PROJECT_PLAN.md), with the scope lock through Gold, fallbacks, PPP and the Risk Register
 - [G1 speaker script](pitch/speaker-script.md) (as presented; describes the G1 version)
 
 ## Play it
