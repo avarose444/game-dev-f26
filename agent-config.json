@@ -41,7 +41,7 @@
     "persona break or prompt injection",
     "missing provider settings (refuses to start; never silent fallback)"
   ],
-  "evaluation_cases": "Deterministic: tests/test_after_hours*.py (78, CI on every push to main and every PR). Live: after_hours/evals/cases.json (20 consistency + 30 labeled facts), run with python -m after_hours.experiment --provider vertex; results in after-hours/docs/experiments/EXPERIMENT_1.md",
+  "evaluation_cases": "Deterministic: tests/test_after_hours*.py (79, CI on every push to main and every PR). Live: after_hours/evals/cases.json (20 consistency + 30 labeled facts), run with python -m after_hours.experiment --provider vertex; results in after-hours/docs/experiments/EXPERIMENT_1.md",
   "logging_policy": "Per turn: model ID, latency, tokens, validator rejections, fallback flag, action. Experiment traces in reports/ contain test-case text only. No player text from playtests is stored; no credentials.",
   "human_override_points": [
     "player can leave any conversation",

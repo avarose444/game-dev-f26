@@ -261,7 +261,16 @@ class VariantTests(unittest.TestCase):
         text = lambda n: n.snapshot()["case_board"][0]["text"]
         self.assertIn("Kessler", text(a))
         self.assertIn("back door", text(b))
-        self.assertNotEqual(a.snapshot()["rook_text"], b.snapshot()["rook_text"])
+
+    def test_rooks_3am_text_gives_nothing_away(self):
+        """QA blocking finding (Nov 28): the phone text used to match the right hideout's description."""
+        from after_hours.content import HIDEOUTS, TRUTHS
+        texts = {TRUTHS[t]["rook_text"] for t in TRUTHS}
+        self.assertEqual(len(texts), 1)                       # identical in A and B
+        text = texts.pop().lower()
+        words = {w.strip(".,;:'") for h in HIDEOUTS.values() for w in (h["name"] + " " + h["about"]).lower().split()}
+        stop = {"a", "the", "no", "on", "of", "in", "and", "to", "where", "was", "be", "it"}
+        self.assertEqual({w.strip(".,;:'") for w in text.split()} & (words - stop), set())
 
     def test_hideout_list_is_identical_in_both_variants(self):
         def hideouts(truth):

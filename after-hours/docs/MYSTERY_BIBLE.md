@@ -165,7 +165,7 @@ The table above swapped who holds which clue and renamed the villain. Since then
 | C2 Jun | Veyra chip; docks drop (herring); **key to the Kessler service floors** | Veyra **biochip that has to stay frozen**; docks drop (herring) |
 | C3 Nico | stitched; headed **east toward Kessler**, asking where the cameras don't reach | stitched; went **out the back door into the market stalls**, shivering |
 | E5 footage | running east | doubling back into the night market |
-| Rook's 3 a.m. text | "pitch black… no power" | "so cold in here… cant feel my fingers" |
+| Rook's 3 a.m. text | *Nov 28: the same neutral line in both* ("still hiding. cant talk long…"). It was "pitch black… no power" (A) and "so cold…" (B) until QA found it gave the answer away | same |
 | Where Rook hides | Kessler freight lift | **Night-market cold storage** |
 | Herrings | docks, cold storage | docks, lift |
 

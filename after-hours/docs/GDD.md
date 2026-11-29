@@ -21,6 +21,7 @@
 | Nov 23 | **Feature freeze** until the G2/G3 review | Two redesigns in a week; the playtest needs a stable build | Me [DECISION] |
 | Nov 26 | Truth **Variant B** (Rook in cold storage) for the second playtest night | Avoid spoiling the two-mode comparison | Built; holder swap from the bible not done (Mystery Bible 8a), [OPEN] my approval |
 | Nov 26 | **External playtest** (2 players × 2 nights) | `docs/PLAYTEST_LOG.md` | — |
+| Nov 28 | Rook's 3 a.m. phone text made neutral and identical in both truths | QA handoff: it matched the right hideout's description, so the answer could be picked with zero clues (likely cause of playtest finding P4) | Me [DECISION], on the tech-to-QA handoff |
 
 **What the prototype confirmed:**
 - Players can start and finish a night without help (2/2), and they called it fun.

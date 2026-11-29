@@ -32,7 +32,7 @@ Screen-record the browser game plus, for the later parts, GitHub open on the rep
 
 ### 3:40–4:00 — Checks
 *Show the GitHub Actions tab (green) and the PR.*
-"**78 deterministic game tests run in CI on every push and PR, on Python 3.12. Live evaluation so far: three runs of 50 cases, about 12 cents total. Failures: one provider error per run, which fell back to a scripted line, and one setup failure I caught and fixed.**"
+"**79 deterministic game tests run in CI on every push and PR, on Python 3.12. Live evaluation so far: three runs of 50 cases, about 12 cents total. Failures: one provider error per run, which fell back to a scripted line, and one setup failure I caught and fixed.**"
 
 ### 4:00–4:30 — Scope lock and decision requested
 *Show PROJECT_PLAN "Scope lock for production".*

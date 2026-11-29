@@ -17,7 +17,7 @@ A one-night noir mystery: find your missing friend Rook before dawn, with three 
 | **Handoff** (implementer → reviewer, with my decision) | [agent-team/handoffs/2026-11-28-tech-to-qa.md](agent-team/handoffs/2026-11-28-tech-to-qa.md) |
 | **Initial Playtest Log** | [after-hours/docs/PLAYTEST_LOG.md](after-hours/docs/PLAYTEST_LOG.md) |
 | **Live evaluation** (trials, outcomes, cost, failures) | [after-hours/docs/experiments/EXPERIMENT_1.md](after-hours/docs/experiments/EXPERIMENT_1.md); cases in `after_hours/evals/cases.json`; traces in [reports/](reports/README.md) |
-| **Deterministic tests + CI** | `tests/test_after_hours*.py` (78 game tests) plus the course team-tool tests; [.github/workflows/final.yml](.github/workflows/final.yml) (team checks + game tests) and [setup-check.yml](.github/workflows/setup-check.yml) (all tests, Python 3.11 and 3.12) run on every push and PR |
+| **Deterministic tests + CI** | `tests/test_after_hours*.py` (79 game tests) plus the course team-tool tests; [.github/workflows/final.yml](.github/workflows/final.yml) (team checks + game tests) and [setup-check.yml](.github/workflows/setup-check.yml) (all tests, Python 3.11 and 3.12) run on every push and PR |
 | **Scope-lock plan (Final), fallbacks, PPP, Risk Register** | [after-hours/docs/PROJECT_PLAN.md](after-hours/docs/PROJECT_PLAN.md) ("Scope lock for production", "Risk Register"); the tracker copy is linked in my CourseWorks post |
 | Mystery Bible (truths A and B) | [after-hours/docs/MYSTERY_BIBLE.md](after-hours/docs/MYSTERY_BIBLE.md) |
 | G2/G3 recording script | [after-hours/pitch/g2g3-recording-script.md](after-hours/pitch/g2g3-recording-script.md) |
