@@ -114,7 +114,7 @@ New characters, locations or events; a second night; NPC portraits or expression
 
 ### Tasks through Gold
 
-Owner for every row: **Ava**. The role column is the GDF role, and *(agent)* marks delegated execution I review and accept. Every code task lands as a **pull request with CI green**, reviewed by `after-hours-reviewer` before I merge.
+Owner for every row: **Ava**. The role column is the GDF role, and *(agent)* marks delegated execution I review and accept. Every code task lands as a **pull request with CI green**, reviewed by the `qa` agent before I merge.
 
 | ID | Due | Task | Role | Depends on | Acceptance criteria | PR / test link |
 |---|---|---|---|---|---|---|

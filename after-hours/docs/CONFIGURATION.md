@@ -17,7 +17,7 @@
 | Nov 23 | `situation_for`: the NPC context now includes deals kept and betrayals witnessed (e.g. Nico knows if you sold Mara out) | An NPC acted friendly after a betrayal, the inconsistency G1 Braintrust warned about | Built (`3a11a43`) |
 | Nov 26 | **Preflight:** live runs refuse to start when provider settings are missing | The first Nov 26 run: 50/50 errors and a fully scripted "agent" night with no warning | Fixed (`ce0a245`) |
 | Nov 26 | **Truth variants** A/B (`--truth`); the validator uses this night's clue keywords | Two-mode playtest without spoiling night 2 | Built (`cc39a40`); bible deviation awaiting my approval |
-| Nov 28 | Production agents configured: `after-hours-implementer` (Tech Lead), `after-hours-reviewer` (QA); coverage map | G2/G3 requirement; tailored from my midterm agents | `agent-team/` |
+| Nov 28 | Production agents configured: `tech` (Tech Lead) and `qa` (QA), course `team` format; coverage map | G2/G3 requirement; tailored from my midterm agents | `agent-team/` |
 
 **What the prototype confirmed:** the validator is necessary, not decorative. In 3 runs the model tried an unapproved promise or reveal 1–2 times per 20 adversarial cases, and none reached the player. Lie and promise detection from free text works about 90% of the time. Latency (p95 under 2.7 s) and cost (about $0.024 per session) are inside budget.
 **What it changed:** the playtest (PLAYTEST_LOG.md) found the deduction too easy and the characters "not real" in at least one mode. The agent's memory isn't visible enough to players yet. That is the main design risk for production (Risk Register R1, R2).
@@ -160,7 +160,7 @@ The player can quit or leave a conversation at any time. A **mode switch** (agen
 
 ### A12. Evaluation
 
-**Status, Nov 28:** the deterministic suites are built as `tests/test_after_hours.py` and `tests/test_after_hours_night.py` (98 tests including the starter's, CI on every push and PR, Python 3.11 and 3.12). `evals/consistency` and `evals/facts` are one file, `after_hours/evals/cases.json`, and have been **run live three times** (EXPERIMENT_1.md; about $0.12 total). `evals/adversarial` and `evals/callbacks` are **not run yet**; they're planned for Beta (Project Plan B-2). The original plan follows.
+**Status, Nov 28:** the deterministic suites are built as `tests/test_after_hours.py` and `tests/test_after_hours_night.py` (78 game tests; CI on every push to main and every PR, `.github/workflows/final.yml`, alongside the course team checks). `evals/consistency` and `evals/facts` are one file, `after_hours/evals/cases.json`, and have been **run live three times** (EXPERIMENT_1.md; about $0.12 total). `evals/adversarial` and `evals/callbacks` are **not run yet**; they're planned for Beta (Project Plan B-2). The original plan follows.
 
 | Suite | Kind | Cases | Pass condition |
 |---|---|---|---|
@@ -191,7 +191,7 @@ The role-by-role map is in [`agent-team/coverage-map.md`](../../agent-team/cover
 
 | Agent | Role | Executable configuration | Tools / write permissions | Output → recipient | Approval boundary | Evidence of use |
 |---|---|---|---|---|---|---|
-| `after-hours-implementer` | Tech Lead | `.claude/agents/after-hours-implementer.md` (from my midterm `rule-change` implementation agent) | Read, Grep, Glob, Edit, Write, Bash (tests); never merges, pushes to main, spends credit or types credentials | A change, a test written first, and a handoff → reviewer | I merge; feature freeze applies | `ce0a245`, `cc39a40` |
-| `after-hours-reviewer` | QA | `.claude/agents/after-hours-reviewer.md` (from my midterm `rules-reviewer`) | Read, Grep, Glob only (can't edit or run) | Findings `[blocking / should fix / note]` → me | I decide each finding | `agent-team/handoffs/2026-11-28-variant-b-implementer-to-reviewer.md` |
+| `tech` | Tech Lead | `agent-team/roles/tech.md` → generated `.claude/agents/team-tech.md` (from my midterm `rule-change` implementation agent) | Read, Grep, Glob, Edit, Write, Bash (tests); never merges, pushes to main, spends credit or types credentials | A change, a test written first, and a handoff → reviewer | I merge; feature freeze applies | `ce0a245`, `cc39a40` |
+| `qa` | QA | `agent-team/roles/qa.md` → generated `.claude/agents/team-qa.md` (from my midterm `rules-reviewer`) | Read, Grep, Glob, Bash; writes tests and handoff notes only, never game code. The Nov 28 review ran read-only | Findings `[blocking / should fix / note]` → me | I decide each finding | `agent-team/handoffs/2026-11-28-tech-to-qa.md` |
 
 **Planned and not yet configured** (each needs repeated friction and an origin note first): a Producer agent (trigger: a second dated plan slip), a BI agent (trigger: thin playtest evidence again at G4). Narrative, Art, Audio and Publishing stay with me (coverage map gives the reasons).

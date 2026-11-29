@@ -49,7 +49,7 @@ Latency p50 1.59 s and p95 1.84 s; fallback rate 4%; 0 / 20 unapproved reveals o
 
 ### A likely cause found after the playtest (Nov 28)
 
-The independent reviewer agent found that **Rook's 3 a.m. phone text and the always-visible hideout descriptions give away the answer with zero clues**, in both variants ("pitch black, no power" matches the lift's "No power"; "so cold" matches cold storage's "Cold, quiet"). Sallow's hunt track also names places on the way to the answer. This is a *proposed* cause of P4, not something I observed in the session: I didn't note whether players read the text before choosing. Evidence: `agent-team/handoffs/2026-11-28-variant-b-implementer-to-reviewer.md`.
+The independent reviewer agent found that **Rook's 3 a.m. phone text and the always-visible hideout descriptions give away the answer with zero clues**, in both variants ("pitch black, no power" matches the lift's "No power"; "so cold" matches cold storage's "Cold, quiet"). Sallow's hunt track also names places on the way to the answer. This is a *proposed* cause of P4, not something I observed in the session: I didn't note whether players read the text before choosing. Evidence: `agent-team/handoffs/2026-11-28-tech-to-qa.md`.
 
 ### What I'll change (recommendations; I decide as Creative Director)
 

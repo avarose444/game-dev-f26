@@ -21,7 +21,11 @@
   ],
   "model_choice": {
     "default_mode": "scripted",
-    "live_providers": ["vertex", "anthropic", "openai"],
+    "live_providers": [
+      "vertex",
+      "anthropic",
+      "openai"
+    ],
     "live_model": "gemini-3.5-flash-lite on Vertex AI (location global), set explicitly through COURSE_MODEL; the resolved ID is recorded in every trace"
   },
   "prompts_or_system_instructions": "after_hours/agent.py:SYSTEM; persona cards in after_hours/content.py:PERSONAS",
@@ -37,15 +41,15 @@
     "persona break or prompt injection",
     "missing provider settings (refuses to start; never silent fallback)"
   ],
-  "evaluation_cases": "Deterministic: tests/ (98, CI on every push and PR). Live: after_hours/evals/cases.json (20 consistency + 30 labeled facts), run with python -m after_hours.experiment --provider vertex; results in after-hours/docs/experiments/EXPERIMENT_1.md",
+  "evaluation_cases": "Deterministic: tests/test_after_hours*.py (78, CI on every push to main and every PR). Live: after_hours/evals/cases.json (20 consistency + 30 labeled facts), run with python -m after_hours.experiment --provider vertex; results in after-hours/docs/experiments/EXPERIMENT_1.md",
   "logging_policy": "Per turn: model ID, latency, tokens, validator rejections, fallback flag, action. Experiment traces in reports/ contain test-case text only. No player text from playtests is stored; no credentials.",
   "human_override_points": [
     "player can leave any conversation",
     "tester picks agent or scripted mode and truth A or B per night (server flags)",
     "scripted fallback line on any failure"
   ],
-  "test_command": "uv run --frozen python -m unittest discover -s tests -v",
-  "ci_workflow_path": ".github/workflows/setup-check.yml",
+  "test_command": "python -m unittest discover -s tests -p \"test_after_hours*.py\" -v",
+  "ci_workflow_path": ".github/workflows/final.yml",
   "native_artifact": "after_hours/agent.py:take_turn, a Python function interface with validated structured output",
   "limits": {
     "player_message_characters": "300 (browser input maxlength; not enforced server-side)",
@@ -62,6 +66,5 @@
     "Single-turn evaluation only; multi-turn drift is untested.",
     "Keyword leak checks are coarse; the main protection is that clue text is not in context.",
     "One labeler (me) for the fact cases."
-  ],
-  "starter_manifest": "The course starter narrator's manifest moved to course_game/agent-config.json."
+  ]
 }

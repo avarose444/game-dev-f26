@@ -1,22 +1,18 @@
-# After Hours — Role coverage map
+# Coverage map
 
-Updated Nov 28 (G2/G3). One line per GDF development role. An agent counts only with an executable configuration and evidence of use. I (Ava) keep every Owner role and the Executive Producer and Creative Director decisions.
+| Role | Covered by | Artifact | Purpose | Tools | Writes | Outputs | Handoffs | Status | Approval boundary |
+|---|---|---|---|---|---|---|---|---|---|
+| producer | student | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| design | student | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| tech | agent | .claude/agents/team-tech.md, .agents/skills/team-tech/SKILL.md | The tech lead makes the game run reliably: systems, the in-game agent's interface, builds, tests, and deployment. | Read, Grep, Glob, Edit, Write, Bash | game code and tests, handoff notes | technical risk per concept; Initial Configuration Document; feasibility and agent boundary; build status; playable build; build to share with a playtester; first playable and traces; integration and deployment check; integration estimate; Update Configuration Document; Alpha and Beta status; fixes to verify; Alpha build; Final Configuration Document; release build; tagged Gold candidate; build notes; engineering section of the AAR | producer, student, qa, release, bi, design, art, narrative | tailored | You recommend; the student decides; the instructor approves gates. You never approve a gate, merge a pull request, or change a deadline. |
+| art | student | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| narrative | student | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| qa | agent | .claude/agents/team-qa.md, .agents/skills/team-qa/SKILL.md | QA checks what the game does against what it should do, reproduces failures so someone else can see them, and verifies fixes. | Read, Grep, Glob, Bash | tests and handoff notes | early failure cases; failure cases; reproducible failures; open blockers; defect summary; test plan; verification plan; triaged bug list with severities; triaged bugs; bug counts by severity; release check results; verified-fix record; QA notes for the AAR | producer, student, tech | tailored | You recommend; the student decides; the instructor approves gates. You never approve a gate, merge a pull request, or change a deadline. |
+| bi | student | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| release | student | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 
-| Role | Covered by | Evidence |
-|---|---|---|
-| **Producer** | I do this myself. Claude Code drafts plan and risk text from my notes; I accept or change it. No separate Producer agent yet (no repeated friction to justify one; see "Gaps"). | `after-hours/docs/PROJECT_PLAN.md`, Risk Register |
-| **Design Lead** | I do this myself (loop, deals, deduction, endings; every [DECISION] in the GDD is mine). | GDD Sections 1, 6A, 17 |
-| **Tech Lead** | **`after-hours-implementer`** (`.claude/agents/after-hours-implementer.md`), tailored from my midterm implementation agent. | Commits `ce0a245` (missing-settings preflight), `cc39a40` (Variant B), 98 deterministic tests |
-| **Art Lead** | I do this myself: I set the direction (Lynch / Mulholland Drive, then Chateau Marmont neon-deco), and the implementer builds it in CSS/SVG. No asset pipeline is needed, because every visual is code (no image files). | `after_hours/static/index.html`, commits `eab8b04`, `9426b14` |
-| **Narrative** | I do this myself: I approved the Mystery Bible and own the truth variants. The implementer drafts text and I approve it (Bible Sections 0, 8a). | `after-hours/docs/MYSTERY_BIBLE.md` |
-| **Audio** | I do this myself (direction). The implementer builds it in Web Audio. A dedicated agent isn't needed: the sound is six procedural layers with no assets, so there's nothing to license. | `after_hours/static/sound.js`, commit `3718a11` |
-| **QA** | **`after-hours-reviewer`** (`.claude/agents/after-hours-reviewer.md`), read-only, tailored from my midterm rules-reviewer. Plus CI deterministic checks on every push and PR. | `agent-team/handoffs/2026-11-28-variant-b-implementer-to-reviewer.md`; CI `.github/workflows/setup-check.yml` |
-| **Business Intelligence (BI)** | I do this myself, with `after_hours/experiment.py` producing the measures (latency, fallback, leaks, fact agreement, cost). No separate agent, because one script and one 2-player playtest don't yet need an analyst. | `after-hours/docs/experiments/EXPERIMENT_1.md`, `PLAYTEST_LOG.md` |
-| **Publishing and Release** | I do this myself: the README play instructions and a local server (`127.0.0.1`). A release agent isn't needed before Beta; packaging is planned for Gold (task G-3). | `after-hours/README.md` |
+Warnings:
 
-**In-game agent (not a production agent):** the NPC dialogue agent (Mara, Jun, Nico), specified in Configuration Document Part A.
+- floor: 2 agents and 0 origin notes; G4 needs 3 and 1
 
-## Gaps and planned changes
-- **Implementer gap (Nov 26):** it built agent mode so that missing provider settings silently fell back to scripted lines on every turn. Tests passed, and the first Nov 26 experiment returned 50/50 errors (`reports/experiment1-20261126-150638.json`). **Change:** a preflight that refuses to start (`ce0a245`), plus a new boundary in its config: "never silently substitute a fixture for a live run."
-- **Plan follow-through gap (Nov 23 → 26):** Variant B was promised for Nov 23 and wasn't started until Nov 26 (Project Plan "Slip"). If this happens a second time (dated), I'll add a **Producer** agent with an origin note linking the two dates.
-- **Playtest protocol gap (Nov 26):** the A13 questions weren't asked. If BI evidence is thin again at the G4 playtest, I'll add a BI agent configured to run the protocol checklist and summarise traces.
+Agents: 2 of 3 by G4. Origin notes: 0 of 1 by G4.
