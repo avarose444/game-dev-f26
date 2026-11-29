@@ -18,6 +18,7 @@ A one-night noir mystery: find your missing friend Rook before dawn, with three 
 | **Deterministic tests + CI** | `tests/` (98 tests); [.github/workflows/setup-check.yml](.github/workflows/setup-check.yml) runs them on every push and PR (Python 3.11, 3.12) |
 | **Scope-lock plan (Final), fallbacks, PPP, Risk Register** | [after-hours/docs/PROJECT_PLAN.md](after-hours/docs/PROJECT_PLAN.md) ("Scope lock for production", "Risk Register"); the tracker copy is linked in my CourseWorks post |
 | Mystery Bible (truths A and B) | [after-hours/docs/MYSTERY_BIBLE.md](after-hours/docs/MYSTERY_BIBLE.md) |
+| G2/G3 recording script | [after-hours/pitch/g2g3-recording-script.md](after-hours/pitch/g2g3-recording-script.md) |
 | G1 pitch | [after-hours/pitch/](after-hours/pitch/) and commit `e29b221` |
 
 The rest of this README is the course starter's documentation.
