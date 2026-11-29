@@ -195,4 +195,12 @@ The role-by-role map is in [`agent-team/coverage-map.md`](../../agent-team/cover
 | `tech` | Tech Lead | `agent-team/roles/tech.md` → generated `.claude/agents/team-tech.md` (from my midterm `rule-change` implementation agent) | Read, Grep, Glob, Edit, Write, Bash (tests); never merges, pushes to main, spends credit or types credentials | A change, a test written first, and a handoff → reviewer | I merge; feature freeze applies | `ce0a245`, `cc39a40` |
 | `qa` | QA | `agent-team/roles/qa.md` → generated `.claude/agents/team-qa.md` (from my midterm `rules-reviewer`) | Read, Grep, Glob, Bash; writes tests and handoff notes only, never game code. The Nov 28 review ran read-only | Findings `[blocking / should fix / note]` → me | I decide each finding | `agent-team/handoffs/2026-11-28-tech-to-qa.md` |
 
+### Agent gaps found, and what changed (dated evidence)
+
+| Date | Agent | Gap | Evidence that showed it | Change |
+|---|---|---|---|---|
+| Nov 26 | `tech` | Built agent mode so that missing provider settings silently fell back to scripted lines on every turn; the tests didn't catch it | `reports/experiment1-20261126-150638.json`: 50/50 errors, `model: none`; the "agent" playtest warm-up night was fully scripted | Preflight `require_settings` (`ce0a245`) and a new rule in `agent-team/roles/tech.md`: "Never silently substitute scripted lines for a live run" |
+| Nov 28 | `tech` | Variant B's always-visible text (Rook's 3 a.m. message) gave the answer away; tech's own tests checked endings, not fairness | `agent-team/handoffs/2026-11-28-tech-to-qa.md` (QA blocking finding) | Fixed with a regression test; "fairness of the mystery" is now QA check 3 in `agent-team/roles/qa.md` |
+| Nov 28 | `qa` | The first review covered code paths but not the playtest protocol (A13 questions not asked) | `docs/PLAYTEST_LOG.md`, "Hypothesis result: inconclusive" | Planned for G4: add a BI agent, or a QA playtest-protocol checklist, with an origin note if the friction repeats at B-1 |
+
 **Planned and not yet configured** (each needs repeated friction and an origin note first): a Producer agent (trigger: a second dated plan slip), a BI agent (trigger: thin playtest evidence again at G4). Narrative, Art, Audio and Publishing stay with me (coverage map gives the reasons).
