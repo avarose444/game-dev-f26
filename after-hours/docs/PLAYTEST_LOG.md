@@ -24,18 +24,38 @@ Owner: Ava Ferrentino (Executive Producer, Creative Director). Players are anony
 |---|---|---|---|---|
 | P1 | **Starting was clear.** Both players understood how to begin a night (phone, then "Go find Rook," then pick a place). | 2 / 2 | Observed; neither needed help to start | Positive |
 | P2 | **Progression was confusing.** Players didn't understand how the night moves forward: what earns a clue, what the hours do, what to do next. The how-to-play card and the leads panel didn't solve it. | 2 / 2 | My notes from both players' feedback | **High** |
-| P3 | **The characters didn't feel real.** | 2 / 2 | Both players' feedback. **I didn't record which mode they meant.** | **High** (core pillar) |
+| P3 | **The characters didn't feel real.** | 2 / 2 | Both players' feedback. **I didn't record which mode they meant.** Follow-up (Nov 28): both said they didn't know what to type in free text | **High** (core pillar) |
 | P4 | **Too easy: the clues lead to only one place.** Every player found Rook on every night (4 / 4 nights, both truths). The deduction isn't a real decision, because the red-herring hideouts have no evidence pointing to them. | 2 / 2 | 4 / 4 correct hideouts; players' feedback | **High** |
 | P5 | **Fun, but quick.** A night felt short. | 2 / 2 | Players' feedback. I didn't time the nights. | Medium |
 | P6 | **Lacks emotion.** Players thought the game was good overall but didn't feel much for Rook or the people they met. | 2 / 2 | Players' feedback | **High** (core pillar) |
 | P7 | **Overall: "good."** Both players liked it and enjoyed playing it. | 2 / 2 | Players' feedback | Positive |
 
-### Hypothesis result: **inconclusive**
+### Follow-up: the A13 questions, asked afterward (Nov 28)
 
-I didn't ask the A13 questions ("Why did your night end the way it did?", "Did anyone react to something specific you did?", and the 1–7 rating), and I didn't note which mode felt less real. So this playtest **can't say whether agent mode beats the baseline**. What it does say:
+I hadn't asked the A13 questions on the night, so I sent them to both players by message on Nov 28, two days later. Their answers are from memory and were relayed to me in summary, so treat them as weaker evidence than answers given right after playing. No number was given for the 1–7 rating.
 
-- "The characters didn't feel real" came from both players, and both played both modes. If it applied to agent mode, the memory and free-text features aren't reaching players yet. That would mean the deals and the deduction (the v0.3 loop) dominate the night, and the conversation is just a way to reach them.
-- The four endings didn't vary: everyone found Rook every time. The game's consequences (lies, promises, betrayals) didn't decide anything players noticed. **That is the opposite of what A13 needs to measure**, so the next playtest has to come after the deduction is harder.
+| A13 question | What both players said |
+|---|---|
+| "Why did your night end the way it did?" | They got to the end because **the scripted options made it easier to know how to get there.** |
+| "Did anyone react to something specific you did?" | **Yes:** when they **used credits** (paying for a deal), when they **flirted with Mara**, and when they **lied to Mara**. |
+| "My own words changed what happened" (1–7) | **Not much.** No number given. Their reason: **they didn't know what to type.** |
+
+### Hypothesis result: **not supported in this sample; challenged on one specific point**
+
+A13 says the hypothesis is challenged if "players can't connect outcomes to what they said any better in agent mode." That's what both players reported, and they gave a reason: **the free-text box didn't tell them what was worth saying, while the scripted options showed them the way.**
+
+What this does and doesn't show:
+- **Memory consequences *were* noticed.** Both players named specific moments where a character reacted to them (credits, flirting, lying). The fact system reaches players, but I can't tell from their answers whether they noticed it more in agent mode. Lies and flirts exist as menu options in scripted mode too.
+- **Free text felt like a burden, not freedom.** "Didn't know what to type" points to an affordance problem: the agent can respond to anything, but the player isn't shown what matters. This is a design finding, not proof that memory doesn't matter.
+- **Limits:** two friendly players, answers two days later from memory and relayed in summary, no rating numbers, and mode order not recorded.
+
+**Interpretation (mine, not observed):** the gap isn't the model; it's *guidance*. In agent mode, the player needs the same "here's what you could do" signal the menu gives, while still being free to say anything. That links P2 (confused by progression) and this answer: both are about not knowing the next move.
+
+**What this changes:**
+- **A-2 (next-step line)** now also covers agent mode: show what the character wants and two or three example lines ("ask what she saw", "offer to pay", "lie about who you are"), so free text starts from a known goal. The rotating suggestions exist already but weren't enough.
+- **A-3 (memory you can see)** stays: players noticed reactions, so make them visible at the moment they happen and again at Dawn.
+- **B-1 (second playtest)** asks the A13 questions **right after each night**, records the 1–7 number, and records which mode came first.
+- **Open question for Beta:** with guidance in both modes, do players say their own words mattered more in agent mode? If not by Beta, the fallback is to make agent mode "menu first, type if you want" (suggested replies primary, free text secondary), and to record that the hypothesis was weakened.
 
 ### Technical results (from Experiment 1 run 3, same build, Nov 26)
 

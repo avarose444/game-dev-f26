@@ -21,6 +21,7 @@
 | Nov 23 | **Feature freeze** until the G2/G3 review | Two redesigns in a week; the playtest needs a stable build | Me [DECISION] |
 | Nov 26 | Truth **Variant B** (Rook in cold storage) for the second playtest night | Avoid spoiling the two-mode comparison | Built; holder swap from the bible not done (Mystery Bible 8a), [OPEN] my approval |
 | Nov 26 | **External playtest** (2 players × 2 nights) | `docs/PLAYTEST_LOG.md` | — |
+| Nov 28 | Playtest follow-up: the hypothesis is **not supported in this sample**; players said scripted options showed the way and "didn't know what to type" in free text | `docs/PLAYTEST_LOG.md`, follow-up | A-2 adds example lines in agent mode; fallback F9 if Beta repeats it |
 | Nov 28 | Rook's 3 a.m. phone text made neutral and identical in both truths | QA handoff: it matched the right hideout's description, so the answer could be picked with zero clues (likely cause of playtest finding P4) | Me [DECISION], on the tech-to-QA handoff |
 
 **What the prototype confirmed:**
@@ -31,7 +32,7 @@
 **What it changed or left open:**
 - **The deduction is too easy.** 4/4 nights found Rook, which breaks the Section 11 goal that choices matter. Herrings need their own evidence.
 - **Progression is unclear** (2/2 players).
-- **Characters "didn't feel real" and the night "lacked emotion"**, in a mode I didn't record. This goes to the heart of Pillar 1. Production priorities (Project Plan, scope lock) are reordered around these findings. The **hypothesis is not yet tested**, because the A13 questions weren't asked (Playtest Log).
+- **Characters "didn't feel real" and the night "lacked emotion"**, in a mode I didn't record. This goes to the heart of Pillar 1. Production priorities (Project Plan, scope lock) are reordered around these findings. On the hypothesis, follow-up answers say **players didn't feel their own words mattered more, because they didn't know what to type** (Playtest Log). The design response is guidance, not a different model.
 
 ---
 

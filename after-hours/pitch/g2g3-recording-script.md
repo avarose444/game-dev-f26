@@ -23,7 +23,8 @@ Screen-record the browser game plus, for the later parts, GitHub open on the rep
 "Two players outside the course, each played one night per mode, on Thanksgiving."
 - **What they did, before any explanation:** "Both started without help. Both found Rook on every night: four out of four. Both said progression was confusing, the characters didn't feel real, and it was fun but quick."
 - **Why (my interpretation, afterward):** "My reviewer agent later found that Rook's 3 a.m. text and the hideout descriptions give away the answer with zero clues. That's a likely cause of 'too easy'."
-- **Change / open question:** "So Alpha task A-1 removes the giveaways and adds honest-but-wrong leads. And the open question: **I didn't ask my hypothesis questions, so whether agent mode beats the baseline is still untested.** The Beta playtest fixes that."
+- **What they said when I followed up:** "I asked my hypothesis questions afterward, from memory. Both noticed characters reacting to specific things: paying credits, flirting with Mara, lying to her. But both said their own words didn't change much, **because they didn't know what to type**, and the scripted options made the path clearer."
+- **What that means and what changes:** "So in this sample my hypothesis isn't supported. The memory works, but free text without guidance feels like a blank page. Alpha adds example lines tied to what each character wants, Beta asks these questions right after each night, and if players still say the same thing, my fallback is to make agent mode menu-first with typing optional."
 
 ### 3:00–3:40 — Agent team and the handoff
 *Show `agent-team/coverage-map.md`, then the handoff file.*
