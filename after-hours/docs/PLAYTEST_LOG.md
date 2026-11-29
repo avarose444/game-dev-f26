@@ -12,7 +12,7 @@ Owner: Ava Ferrentino (Executive Producer, Creative Director). Players are anony
 |---|---|
 | **Build / configuration** | v0.3, commit `cc39a40`, config `v0.3-nov28` (agent-config.json); agent model `gemini-3.5-flash-lite`, Vertex AI, `global` (wants and deals, deduction at 3 a.m., Sallow's hunt, neon-deco UI, sound, Rook's phone) |
 | **Players** | 2, outside the course (Player 1, Player 2) |
-| **Consent** | Both players agreed verbally, before playing, to play and to have their feedback recorded anonymously (confirmed Nov 28). No names, recordings or typed text were kept. |
+| **Consent** | Both players agreed verbally to play and to have their feedback recorded anonymously (confirmed Nov 28). No names, recordings or typed text were kept. |
 | **Test question** | Configuration Document A13: *when a remembered moment changes what an NPC will do, do players connect the outcome to what they said, and change their approach?* |
 | **Format** | Each player played two nights: one in **agent mode** (Vertex AI, `gemini-3.5-flash-lite`) and one in the **scripted baseline**. Night 1 used Truth A and night 2 used Truth B (`--truth B`), so the second night wasn't spoiled. |
 | **Facilitation** | Players started the game themselves. I observed and took notes, then asked open questions afterward. |
