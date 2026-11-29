@@ -28,7 +28,7 @@ Screen-record the browser game plus, for the later parts, GitHub open on the rep
 ### 3:00–3:40 — Agent team and the handoff
 *Show `agent-team/coverage-map.md`, then the handoff file.*
 "**My two starter agents from the midterm, tailored to this game: an implementer as Tech Lead, which can edit and run tests but never merges or spends credit, and a read-only reviewer as QA.** Every other role is me, with a reason, in the coverage map."
-"**The handoff: the implementer handed Variant B to the reviewer with what to use, what to produce and how acceptance is judged. It returned one blocking and five should-fix findings. My decision:** [say what you decided]." *Be clear this was you, not the agent.*
+"**The handoff: the implementer handed Variant B to the reviewer with what to use, what to produce and how acceptance is judged. It returned one blocking and five should-fix findings. My decision:** I accepted Variant B, had the giveaway fixed tonight (Rook's text is now neutral, with a regression test), and moved the other five into Alpha." *Be clear this was you, not the agent.*
 
 ### 3:40–4:00 — Checks
 *Show the GitHub Actions tab (green) and the PR.*
