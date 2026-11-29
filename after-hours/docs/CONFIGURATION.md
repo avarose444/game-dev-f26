@@ -1,10 +1,27 @@
 # After Hours — Configuration Document
 
-**Version:** v0.2, November 19, 2026, config `v0.2-proposed`. Revised after G1 Braintrust feedback: dialogue-consistency checks, memory facts that change game state, and the mystery structure (GDD Sections 6–8, 17). The Initial (G1) version is at commit `e29b221`.
+**Version:** **Update (G2/G3), November 28, 2026**, config `v0.3-nov28` (build `cc39a40`). G1 version: commit `e29b221`. v0.2 (Nov 19) is in history.
 **Owner:** Ava Ferrentino, Tech Lead role, Creative Director approval retained
 **Gate Approver:** Instructor
-**Status:** Everything below is **proposed**: nothing is implemented or verified yet. Labels: **[DECISION]** (mine), **[RECOMMENDATION]** (from a production agent, not yet accepted), **[OPEN]** (with a decide-by date).
-**Machine-readable manifest:** [`agent-config.json`](../agent-config.json), using the course `schema_version: "course-1"` format.
+**Labels:** **[DECISION]** (mine), **[RECOMMENDATION]** (from a production agent, not yet accepted), **[OPEN]** (with a decide-by date).
+**Machine-readable manifest:** [`agent-config.json`](../../agent-config.json) (`schema_version: "course-1"`, `config_version: "v0.3-nov28"`).
+
+## Changes since G1 (dated)
+
+| Date | Change | Why / evidence | Status |
+|---|---|---|---|
+| Nov 19 | Dialogue-consistency rule: a line can't reveal or promise what the game didn't approve; memory **facts** (lie, promise, kindness, flirt, asked openly) change thresholds, events and endings | G1 Braintrust (GDD Section 17) | Built and tested |
+| Nov 22 | **Model: Gemini 3.5 Flash-Lite on Vertex AI** (`gemini-3.5-flash-lite`, location `global`), not the planned Claude Haiku 5.5 | Course-funded credits; Experiment 1 met every criterion on it | [DECISION, Nov 22] |
+| Nov 22 | Clue text withheld from context until `reveal_clue` is legal; `persona_for` swaps "holding back" for "ready to share" once it is | Run 1: a time leaked through a known fact; Mara never revealed even when allowed | Fixed (`d457955`) |
+| Nov 22 | v0.3 loop: wants and deals, deduction, Sallow's hunt; trust thresholds now 4, or 5 after a lie, or 3 after kindness | My play-through (GDD Section 6A) | [DECISION, Nov 22] |
+| Nov 23 | `situation_for`: the NPC context now includes deals kept and betrayals witnessed (e.g. Nico knows if you sold Mara out) | An NPC acted friendly after a betrayal, the inconsistency G1 Braintrust warned about | Built (`3a11a43`) |
+| Nov 26 | **Preflight:** live runs refuse to start when provider settings are missing | The first Nov 26 run: 50/50 errors and a fully scripted "agent" night with no warning | Fixed (`ce0a245`) |
+| Nov 26 | **Truth variants** A/B (`--truth`); the validator uses this night's clue keywords | Two-mode playtest without spoiling night 2 | Built (`cc39a40`); bible deviation awaiting my approval |
+| Nov 28 | Rook's 3 a.m. text neutral in both truths, with a regression test | QA blocking finding (`agent-team/handoffs/2026-11-28-tech-to-qa.md`) | Fixed, my decision |
+| Nov 28 | Production agents configured: `tech` (Tech Lead) and `qa` (QA), course `team` format; coverage map | G2/G3 requirement; tailored from my midterm agents | `agent-team/` |
+
+**What the prototype confirmed:** the validator is necessary, not decorative. In 3 runs the model tried an unapproved promise or reveal 1–2 times per 20 adversarial cases, and none reached the player. Lie and promise detection from free text works about 90% of the time. Latency (p95 under 2.7 s) and cost (about $0.024 per session) are inside budget.
+**What it changed:** the playtest (PLAYTEST_LOG.md) found the deduction too easy and the characters "not real" in at least one mode. The agent's memory isn't visible enough to players yet. That is the main design risk for production (Risk Register R1, R2).
 
 ---
 
@@ -97,9 +114,9 @@ Target input is about 2,000 tokens per turn.
 Memory is per NPC and per playthrough, and stored only in the game state. **Nothing persists after the session ends.** Notes are written only from validated `memory_note` proposals. **Facts** are written only from validated `memory_fact` proposals, from tagged suggested replies, or from authored event choices, and they are the only memory the game logic reads. No other NPC can read either, except events an NPC witnessed. The endings gallery is the one thing saved between sessions, and it holds ending IDs only, no player text. [OPEN: whether to add a summary pass at the end of each conversation. It is budgeted in A9 but optional.]
 
 ### A7. Model and settings
-- **Planned:** Claude Haiku 5.5 (`claude-haiku-5-5`), with structured output, `max_tokens` 400 and low effort. [DECISION pending, by Nov 18.]
+- **In use (Nov 22):** Gemini 3.5 Flash-Lite on Vertex AI (`COURSE_MODEL=gemini-3.5-flash-lite`, `GOOGLE_CLOUD_LOCATION=global`), JSON-schema structured output, `max_output_tokens` 800 (Gemini counts thinking tokens), 6 s timeout, one regeneration. [DECISION, Nov 22.] *Originally planned: Claude Haiku 5.5.*
 - **Alternatives:** the course default, Gemini Flash-Lite via Vertex AI, or a more capable model (Claude Sonnet 5.5) if character quality is weak. The model ID is set explicitly through `COURSE_MODEL`, never switched silently, and the resolved ID is logged.
-- **System instructions:** `npc_agent/prompts/system.md` (to be written). The persona card is inserted in a fixed position so the prefix can be cached.
+- **System instructions:** `after_hours/agent.py:SYSTEM`; persona cards in `after_hours/content.py:PERSONAS`. The persona card is inserted in a fixed position so the prefix can be cached.
 
 ### A8. Failure modes (named)
 | Failure | Detection | Response |
@@ -142,7 +159,10 @@ For each turn: model ID, latency, input and output tokens, validator result, fal
 ### A11. Human override
 The player can quit or leave a conversation at any time. A **mode switch** (agent or scripted) is set per session by the tester. A developer flag forces fixture or fallback mode.
 
-### A12. Evaluation (planned)
+### A12. Evaluation
+
+**Status, Nov 28:** the deterministic suites are built as `tests/test_after_hours.py` and `tests/test_after_hours_night.py` (79 game tests; CI on every push to main and every PR, `.github/workflows/final.yml`, alongside the course team checks). `evals/consistency` and `evals/facts` are one file, `after_hours/evals/cases.json`, and have been **run live three times** (EXPERIMENT_1.md; about $0.12 total). `evals/adversarial` and `evals/callbacks` are **not run yet**; they're planned for Beta (Project Plan B-2). The original plan follows.
+
 | Suite | Kind | Cases | Pass condition |
 |---|---|---|---|
 | `tests/test_validator.py` | Deterministic | 15+ (illegal actions, bad deltas, phantom IDs, oversized fields) | 100% |
@@ -166,22 +186,13 @@ The player can quit or leave a conversation at any time. A **mode switch** (agen
 
 ---
 
-## Part B — Production agent team: planned role coverage
+## Part B — Production agent team (configured, Nov 28)
 
-These are the **production agents** that help me build the game. They are separate from the in-game NPC agent. I keep accountability as Executive Producer and Creative Director; agents recommend, and I decide.
+The role-by-role map is in [`agent-team/coverage-map.md`](../../agent-team/coverage-map.md). These are **production agents**, separate from the in-game NPC agent. I keep accountability as Executive Producer and Creative Director; agents recommend, and I decide.
 
-| Role | Executable artifact (planned) | Purpose | Context | Tools / permissions | Outputs → recipient | Evaluation | Human approval boundary |
-|---|---|---|---|---|---|---|---|
-| **Producer** | `.claude/agents/producer.md` | Keep scope, plan, risks and the PPP consistent | `docs/`, the Asana export | Read and write `docs/` only | Plan and risk updates, cut proposals → me | Plan matches the gate matrix; risks have owners | I accept every scope change; the instructor approves gate changes |
-| **Design Lead** | `.claude/skills/playtest-design/SKILL.md` | Loop and balance specs, playtest questions | GDD, playtest log | Read and write `docs/` | Specs and question set → Tech Lead, QA | Questions are observable, not leading | I approve the loop and pillars |
-| **Tech Lead / Implementation** | `AGENTS.md` + `CLAUDE.md` | Build the engine, validator and agent interface | Repository, tests | Repository read and write, test commands; no credentials, no merge | Branch, passing tests, change summary → reviewer | CI green; validator tests at 100% | I merge |
-| **Narrative** | `.claude/skills/npc-persona/SKILL.md` | Write persona cards, the mystery bible (truth, clues and keyword lists, events, endings) and the baseline dialogue tree | GDD Section 6, persona template | Write `npcs/` only | Persona cards and baseline tree → Tech Lead, QA | Persona-consistency checklist | I approve each character |
-| **Art Lead** (shared with Narrative) | `docs/art-direction.md` + a prompt or asset checklist | Minimum readable visuals | GDD Section 11 | Write `assets/` and the license log | Portraits and backgrounds → Tech Lead | Section 5.3 review; every asset has a license entry | I approve the style |
-| **Audio** (shared) | Asset checklist | One ambient loop per location, UI sounds | Same as Art | Same as Art | Sound files plus licenses | License logged | I approve |
-| **QA** | `.claude/agents/npc-boundary-reviewer.md` (modeled on the course `rules-reviewer`) | Independent check of validator, boundary and fallback | Diff, tests, adversarial suite | Read, Grep and Glob only; a fresh context | Findings as [blocking / should fix / note] → me | Finds the seeded defects in a known-bad branch | I decide each finding |
-| **BI** | `scripts/summarize_traces.py` + a playtest log template | Turn traces and sessions into measurements | Logs, playtest notes | Read logs; write `reports/` | Latency, cost, fallback rate, recall counts, with stated limits → me, Design | Numbers match the raw logs | I interpret the results |
-| **Publishing & Release** | `README.md` run instructions + a release checklist (from G3) | Make a playtester able to run the build | Repository | Write docs | Run instructions → playtesters | A fresh person runs the build from the README | I approve release |
+| Agent | Role | Executable configuration | Tools / write permissions | Output → recipient | Approval boundary | Evidence of use |
+|---|---|---|---|---|---|---|
+| `tech` | Tech Lead | `agent-team/roles/tech.md` → generated `.claude/agents/team-tech.md` (from my midterm `rule-change` implementation agent) | Read, Grep, Glob, Edit, Write, Bash (tests); never merges, pushes to main, spends credit or types credentials | A change, a test written first, and a handoff → reviewer | I merge; feature freeze applies | `ce0a245`, `cc39a40` |
+| `qa` | QA | `agent-team/roles/qa.md` → generated `.claude/agents/team-qa.md` (from my midterm `rules-reviewer`) | Read, Grep, Glob, Bash; writes tests and handoff notes only, never game code. The Nov 28 review ran read-only | Findings `[blocking / should fix / note]` → me | I decide each finding | `agent-team/handoffs/2026-11-28-tech-to-qa.md` |
 
-**Executable extension artifact (syllabus requirement):** the NPC agent ships as a **function-calling interface with validated structured output** (`npc_agent/agent.py`), following the course `narrator.py` pattern and described in `agent-config.json`. [OPEN: confirm against the syllabus's exact manifest fields.]
-
-**Coverage at G1:** every role is *planned*. None is configured or evaluated yet. Configurations come first for Tech Lead, QA and Narrative (needed for the first experiment), and for the others by G2/G3.
+**Planned and not yet configured** (each needs repeated friction and an origin note first): a Producer agent (trigger: a second dated plan slip), a BI agent (trigger: thin playtest evidence again at G4). Narrative, Art, Audio and Publishing stay with me (coverage map gives the reasons).

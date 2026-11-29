@@ -322,6 +322,10 @@ SALLOW_STEPS = [
 # the drone footage, Sallow's route, the finale, and Rook's 3 a.m. text. Hideout descriptions
 # are identical in both, so the list itself gives nothing away.
 
+# The same in both truths, and it names nothing a hideout description could match (QA blocking finding,
+# Nov 28: "pitch black... no power" and "so cold" gave the answer away with zero clues).
+ROOK_3AM_TEXT = "still hiding. cant talk long. they're close. please hurry"
+
 _HIDEOUT_ABOUT = {h: {"name": v["name"], "about": v["about"]} for h, v in HIDEOUTS.items()}
 
 TRUTHS = {
@@ -334,7 +338,7 @@ TRUTHS = {
         "place": "the lift",
         "sallow_steps": SALLOW_STEPS,
         "finale_text": FINALE["text"],
-        "rook_text": "its pitch black in here. no power, no signal. hurry",
+        "rook_text": ROOK_3AM_TEXT,
     },
     "B": {
         "clues": {
@@ -386,7 +390,7 @@ TRUTHS = {
         ],
         "finale_text": "You haul the cold-storage door open. Rook is inside between the fish crates, lips blue, "
                        "arm bandaged, the chip packed in ice. \"You came. I didn't know who else to trust.\"",
-        "rook_text": "so cold in here. cant feel my fingers. hurry",
+        "rook_text": ROOK_3AM_TEXT,
     },
 }
 

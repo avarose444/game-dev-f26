@@ -10,8 +10,10 @@ Owner: Ava Ferrentino (Executive Producer, Creative Director). Players are anony
 
 | | |
 |---|---|
-| **Build** | v0.3, commit `cc39a40` (wants and deals, deduction at 3 a.m., Sallow's hunt, neon-deco UI, sound, Rook's phone) |
+| **Build / configuration** | v0.3, commit `cc39a40`, config `v0.3-nov28` (agent-config.json); agent model `gemini-3.5-flash-lite`, Vertex AI, `global` (wants and deals, deduction at 3 a.m., Sallow's hunt, neon-deco UI, sound, Rook's phone) |
 | **Players** | 2, outside the course (Player 1, Player 2) |
+| **Consent** | Both players agreed verbally to play and to have their feedback recorded anonymously (confirmed Nov 28). No names, recordings or typed text were kept. |
+| **Test question** | Configuration Document A13: *when a remembered moment changes what an NPC will do, do players connect the outcome to what they said, and change their approach?* |
 | **Format** | Each player played two nights: one in **agent mode** (Vertex AI, `gemini-3.5-flash-lite`) and one in the **scripted baseline**. Night 1 used Truth A and night 2 used Truth B (`--truth B`), so the second night wasn't spoiled. |
 | **Facilitation** | Players started the game themselves. I observed and took notes, then asked open questions afterward. |
 | **Hypothesis under test** | Configuration Document A13: an NPC agent that remembers what the player said and turns it into validated facts makes players feel *their own words* decided the outcome, more than the authored baseline does. |
@@ -45,11 +47,15 @@ Latency p50 1.59 s and p95 1.84 s; fallback rate 4%; 0 / 20 unapproved reveals o
 - No timings, ratings, mode-specific comments or traces were recorded.
 - Mode order isn't recorded, so order effects can't be checked.
 
+### A likely cause found after the playtest (Nov 28)
+
+The independent reviewer agent found that **Rook's 3 a.m. phone text and the always-visible hideout descriptions give away the answer with zero clues**, in both variants ("pitch black, no power" matches the lift's "No power"; "so cold" matches cold storage's "Cold, quiet"). Sallow's hunt track also names places on the way to the answer. This is a *proposed* cause of P4, not something I observed in the session: I didn't note whether players read the text before choosing. Evidence: `agent-team/handoffs/2026-11-28-tech-to-qa.md`.
+
 ### What I'll change (recommendations; I decide as Creative Director)
 
 **The feature freeze holds for today's G2/G3 recording.** These go into the plan for G4 (Mon Dec 7), in priority order:
 
-1. **Make the deduction a real choice (P4).** Give each red herring its own supporting evidence. For example, one person honestly believes Rook went to the docks, or a clue can be read two ways. Finding Rook should need two clues that agree, and a player who rushes should be able to guess wrong. Target for the next playtest: **some** wrong guesses, not 0%.
+1. **Make the deduction a real choice (P4).** First remove the giveaways the reviewer found. **Done Nov 28:** Rook's 3 a.m. text is now neutral and identical in both truths, with a regression test (`test_rooks_3am_text_gives_nothing_away`). **Still to do in A-1:** Sallow's route and Jun's meeting place. Give each red herring its own supporting evidence. For example, one person honestly believes Rook went to the docks, or a clue can be read two ways. Finding Rook should need two clues that agree, and a player who rushes should be able to guess wrong. Target for the next playtest: **some** wrong guesses, not 0%.
 2. **Make progression visible (P2).** Show a single "next step" line at all times (for example "Mara wants the contractor gone. Pay, bluff, or wait for 1 a.m.") and spell out the cost of an hour as it passes. Test it: a player should be able to explain how to get a clue after one visit.
 3. **Emotion through Rook (P6).** Bring Rook in earlier: texts across the night that react to what you've learned, and a Dawn scene that recalls specific things you said and did. That's also where the memory hypothesis becomes visible to the player.
 4. **Characters that feel real (P3).** NPCs should bring up what other NPCs did, react to the hour and to Sallow closing in, and recall earlier visits by name. Check whether the agent's callbacks show up in play, from traces.
