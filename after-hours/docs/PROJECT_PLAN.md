@@ -78,7 +78,7 @@ After G2/G3, the scope-lock plan (G3) sets the Alpha / Beta / Gold work for the 
 | 14 | Mon Nov 23–Tue 24 → **done Nov 26** | **Truth Variant B** (different hideout and clue holders) for the second night of the two-mode playtest | Both variants play through to every ending in tests. **Result:** done (`--truth B`); clue holders and villain name kept, deviation logged in MYSTERY_BIBLE 8a |
 | 15 | Tue Nov 24 | Configuration Document and Risk Register updated for v0.3; plan moved to Asana | Docs match the build |
 | 16 | Wed Nov 25 | Internal play-through, both modes; bug fixes only | No blocking bugs |
-| 17 | Thu Nov 26–Fri 27 | **External playtest** (1+ players outside the course, one night per mode, order alternated) and Initial Playtest Log | Log entry per reader Section 5.9 |
+| 17 | Thu Nov 26–Fri 27 | **External playtest** (1+ players outside the course, one night per mode, order alternated) and Initial Playtest Log | Log entry per reader Section 5.9. **Result:** done Nov 26, 2 players × 2 nights; see PLAYTEST_LOG.md (hypothesis inconclusive; deduction too easy) |
 | 18 | Sat Nov 28 | Record the G2/G3 walkthrough | Posted with all links |
 
 **Post-G3 ideas (parked, not cut):** NPC expressions from the agent's emotion field; more events; a second night; player-made characters; desktop-pet rewards (Braintrust #4); more sound design.
