@@ -1,0 +1,102 @@
+Name,Section/Column,Due Date,Assignee,Description
+A-1 Harder deduction: honest-but-wrong leads; no single clue settles it,Alpha,12/01/2026,,"Owner: Ava. Role: Design Lead (me) -> Tech Lead (agent)
+Depends on: —
+Acceptance: Test: per variant every single clue fits >=2 hideouts, full set fits exactly 1; >=1 wrong guess in 3 rushed internal nights. Includes QA should-fix items (Sallow route, Jun meeting place, keywords, validator clues required).
+PR/test evidence: PR + tests/test_after_hours_night.py::DeductionTests; fallback F1 (trigger Dec 1 6pm)
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+A-2 Next-step line always visible,Alpha,12/01/2026,,"Owner: Ava. Role: Design Lead -> Tech Lead (agent)
+Depends on: —
+Acceptance: Test: snapshot next_step non-empty in every phase, both modes, both truths
+PR/test evidence: PR + test
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+A-3 Memory you can see: Dawn replays the player's own words; Rook texts react to case board,Alpha,12/02/2026,,"Owner: Ava. Role: Narrative (me) -> Tech Lead (agent)
+Depends on: A-1
+Acceptance: Test: agent-mode Dawn card shows the fact's evidence quote; scripted shows menu text; no player text stored
+PR/test evidence: PR + test; fallback F2 (trigger Dec 2 6pm)
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+A-4 Night traces for BI (metadata only),Alpha,12/02/2026,,"Owner: Ava. Role: BI (me) -> Tech Lead (agent)
+Depends on: —
+Acceptance: Test: trace has no player message text; one per night
+PR/test evidence: PR + test
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+ALPHA CHECK,Alpha,12/02/2026,,"Owner: Ava. Role: QA (agent), me
+Depends on: A-1, A-2, A-3, A-4
+Acceptance: All merged by PR with CI green; QA no open blocking findings; 4 full nights (mode x truth) with no blocking bug
+PR/test evidence: agent-team/handoffs/
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+B-1 Second external playtest with A13 protocol,Beta,12/03/2026,,"Owner: Ava. Role: Design Lead, BI (me)
+Depends on: Alpha
+Acceptance: Playtest Log entry 2 (GDF 5.9): 3 questions, 1-7 rating, time, mode/truth/order, consent; traces attached
+PR/test evidence: docs/PLAYTEST_LOG.md; fallback F6 (trigger Dec 3 8pm)
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+B-2 Live evaluation rerun + adversarial 20 + callbacks 10,Beta,12/03/2026,,"Owner: Ava. Role: QA, BI (me) + Tech Lead (agent)
+Depends on: Alpha
+Acceptance: Nov 22 criteria; adversarial >=95% handled; cost recorded; total spend <= $5
+PR/test evidence: docs/experiments/; fallbacks F4, F5
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+B-3 Bug fixes from B-1/B-2 only,Beta,12/04/2026,,"Owner: Ava. Role: Tech Lead (agent) -> QA (agent)
+Depends on: B-1, B-2
+Acceptance: Every blocking finding closed or moved to a fallback
+PR/test evidence: PRs; fallback F7 (trigger Dec 4 noon)
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+BETA CHECK,Beta,12/04/2026,,"Owner: Ava. Role: QA, me
+Depends on: B-1, B-2, B-3
+Acceptance: No open blocking bugs; Playtest Log entry 2; live eval in budget; wrong-guess rate >0% and <50%
+PR/test evidence: —
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+G-1 Final GDD/Config describe release; README fresh-clone instructions,Gold,12/05/2026,,"Owner: Ava. Role: Publishing & Release, Producer (me)
+Depends on: Beta
+Acceptance: One person runs it from README on a fresh clone
+PR/test evidence: Commit
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+G-2 Tag release v1.0,Gold,12/05/2026,,"Owner: Ava. Role: Publishing & Release (me)
+Depends on: G-1
+Acceptance: Tag exists; CI green on it
+PR/test evidence: Release
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+GOLD CHECK + recording,Gold,12/05/2026,,"Owner: Ava. Role: Me
+Depends on: G-1, G-2
+Acceptance: Tagged build plays all four endings; recording posted
+PR/test evidence: Recording
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+PPP week of Nov 23-28,PPP,11/28/2026,,"Owner: Ava. Role: Producer (me)
+Depends on: —
+Acceptance: Progress: v0.3, freeze, preflight fix, Exp 1 run 3, Variant B, playtest 1, agents + handoff, Rook-text fix. Plans: Alpha Dec 2, Beta Dec 4, Gold Dec 5. Problems: 3-day slip; hypothesis untested; no write access to final-avarose444.
+PR/test evidence: docs/PROJECT_PLAN.md
+Plan: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md"
+R1 Deduction too easy,Risk Register,,,"Impact/likelihood: High/High
+Mitigation/next check: A-1; Rook text fixed Nov 28
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+R2 Memory not visible to players,Risk Register,,,"Impact/likelihood: High/Medium
+Mitigation/next check: A-3
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+R3 Progression unclear,Risk Register,,,"Impact/likelihood: Medium/High
+Mitigation/next check: A-2
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+"R4 Agent leaks/promises (was High, now Medium)",Risk Register,,,"Impact/likelihood: High/Low
+Mitigation/next check: validator; B-2
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+R5 Lie detection misses ~10%,Risk Register,,,"Impact/likelihood: Medium/Medium
+Mitigation/next check: tagged replies backstop
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+R6 Silent fallback misconfig,Risk Register,,,"Impact/likelihood: High/Low
+Mitigation/next check: mitigated ce0a245
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+R7 Timeline (stays High),Risk Register,,,"Impact/likelihood: High/Medium
+Mitigation/next check: F1, F2, F7
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+"R8 Thin, friendly playtest evidence",Risk Register,,,"Impact/likelihood: Medium/High
+Mitigation/next check: B-1, F6
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+R9 Reviewer agent unproven on seeded bug,Risk Register,,,"Impact/likelihood: Medium/Medium
+Mitigation/next check: seed a bug before Alpha
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+R10 IP (lowered to Low),Risk Register,,,"Impact/likelihood: Low/Low
+Mitigation/next check: closed
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+R11 Cost,Risk Register,,,"Impact/likelihood: Low/Low
+Mitigation/next check: F5
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
+R12 Final repo not writable,Risk Register,,,"Impact/likelihood: High/Medium
+Mitigation/next check: submitted from avarose444/game-dev-f26; push when access granted
+Full register: https://github.com/avarose444/game-dev-f26/blob/main/after-hours/docs/PROJECT_PLAN.md#risk-register-updated-nov-28-from-evidence-since-g1"
